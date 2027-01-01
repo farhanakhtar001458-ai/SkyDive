@@ -1,0 +1,56 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Outer orbital glass ring -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M54,24A30,30 0 1,1 53.99,24Z"
+        android:strokeWidth="2.5">
+        <aapt:attr name="android:strokeColor">
+            <gradient
+                android:endX="84"
+                android:endY="84"
+                android:startX="24"
+                android:startY="24"
+                android:type="linear">
+                <item android:color="#8060A5FA" android:offset="0" />
+                <item android:color="#80A78BFA" android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- Stylized downward SkyDive wing / chevron prism -->
+    <path android:pathData="M54,32L74,50L65,54L54,44L43,54L34,50Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="74"
+                android:endY="54"
+                android:startX="34"
+                android:startY="32"
+                android:type="linear">
+                <item android:color="#93C5FD" android:offset="0" />
+                <item android:color="#C4B5FD" android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- Inner diving core -->
+    <path android:pathData="M54,48L68,61L54,78L40,61Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="68"
+                android:endY="78"
+                android:startX="40"
+                android:startY="48"
+                android:type="linear">
+                <item android:color="#60A5FA" android:offset="0" />
+                <item android:color="#A78BFA" android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- Bright core spark -->
+    <path
+        android:fillColor="#F8FAFC"
+        android:pathData="M54,55A4,4 0 1,1 53.99,55Z" />
+</vector>

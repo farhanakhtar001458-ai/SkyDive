@@ -1,0 +1,17 @@
+# SkyDive Android — Development Status
+
+Last updated: `2027-01-01`
+
+| Phase | Name | Status | Verification Summary |
+| --- | --- | --- | --- |
+| Phase 0 | Repository Audit & Technical Research | **DONE** | Audited OS, JDK 21, Gradle 8.8, Android SDK 34/35/36, installed `build-tools;36.0.0`, verified Maven artifacts, researched Android 16 & Gemini 3.6+ rules, created `IMPLEMENTATION_PLAN.md`, `ARCHITECTURE.md`, `SECURITY.md`. |
+| Phase 1 | Architecture & Project Scaffolding | **DONE** | Clean Architecture + MVVM project scaffold, Gradle 8.11.1 wrapper, `libs.versions.toml`, Hilt DI, Room DB (schema `1.json` exported), DataStore, Android 16 manifest & adaptive icon. |
+| Phase 2 | Glassmorphism UI Implementation | **DONE (Compiled)** | `#080B13` ambient backdrop (single-layer API 31+ `RenderEffect` blur), 11 reusable glass components incl. 6-state `AIOrb`, Home / Live Agent / Task History / Settings screens, Accessibility disclosure dialog. *On-device visual check pending.* |
+| Phase 3 | Voice Engine | **DONE (Compiled / Partially Unit-Tested)** | `AndroidSpeechRecognizerEngine` (en-IN/hi-IN/en-US/Auto + RMS), `AndroidTtsEngine` (Devanagari detection + barge-in), foreground-gated continuous conversation, optional `WhisperTranscriptionClient` (temp file deletion unit-tested), `NoOpWakeWordDetector` seam. *On-device mic/TTS pending.* |
+| Phase 4 | AI Reasoning & Tool Calling | **DONE (Unit-Tested)** | `GeminiLlmProvider` (`x-goog-api-key` header, Gemini 3.6+ turn ordering, `MockWebServer` verified), `OpenAiCompatibleLlmProvider` (HTTPS check + `tool_calls`), `LocalBasicCommandProvider` (EN/HI/Hinglish direct mode). |
+| Phase 5 | Accessibility-Based Computer Use | **DONE (Compiled / API-36 Clean)** | `SkyDiveAccessibilityService`, `AccessibilityServiceBridge`, `AccessibilityScreenController`, `AppLauncher` (fixed API 33 `PackageInfoFlags` Lint error; narrow `<queries>` without `QUERY_ALL_PACKAGES`). *On-device binding pending.* |
+| Phase 6 | Screen Understanding Engine | **DONE (Unit-Tested / Compiled)** | `AccessibilityNodeExtractor` (caps, password/sensitive masking, SHA-256 hash, API 36 `getChecked()`), `MediaProjectionSessionManager` + `ScreenCaptureForegroundService` (consent per session, `onStop()`, RAM-only JPEG). *On-device capture pending.* |
+| Phase 7 | Multi-Step Agent Orchestrator | **DONE (Unit-Tested)** | `AgentOrchestrator`, `SafetyPolicyEngine`, `ActionLoopGuard`, `AgentSessionForegroundService` (Stop action). Verified multi-step completion, offline fail-fast, confirmation gate deny, and loop guard abort. |
+| Phase 8 | Privacy & Security Hardening | **DONE (Unit-Tested / Scanned)** | `KeystoreCryptoManager` (AES-256-GCM), `SecretStoreImpl`, `SensitiveContentRedactor`, `SafeLog`, HTTPS-only `network_security_config.xml`, backup exclusions, zero hardcoded secrets. |
+| Phase 9 | Performance Optimization & Android 16 | **DONE (Compiled / Lint-Checked)** | Selective ambient-only blur, `LazyColumn` keyed lists, edge-to-edge `enableEdgeToEdge()`, predictive back (`enableOnBackInvokedCallback="true"`), adaptive non-locked orientation, API 36 `getChecked()`, bitmap recycle cleanup. *60 FPS profiling pending on hardware.* |
+| Phase 10 | Complete QA, Testing & APK Build | **DONE** | **32 / 32 unit tests passed**, **0 Lint errors/fatals**, **0 Kotlin warnings**, debug APK (20 MB, v2-signed) & R8 release APK (1.7 MB, unsigned) built, CI workflow & all 8 docs written. See `TEST_REPORT.md` for manual hardware checklist. |

@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">SkyDive</string>
+    <string name="accessibility_service_label">SkyDive UI Assistant</string>
+    <string name="accessibility_service_description">Allows SkyDive to read visible screen labels and perform taps, scrolls, or text entry ONLY when you explicitly run a task. Password fields are masked, sensitive actions require your confirmation, and automation can be stopped immediately at any time.</string>
+    <string name="notification_channel_agent">Active Assistant Session</string>
+    <string name="notification_channel_agent_desc">Visible indicator shown while SkyDive is executing an authorized task, with an immediate Stop action.</string>
+    <string name="notification_channel_capture">Screen Sharing Session</string>
+    <string name="notification_channel_capture_desc">Visible indicator shown while authorized in-memory screen capture is active.</string>
+    <string name="notification_stop_action">Stop SkyDive</string>
+</resources>
